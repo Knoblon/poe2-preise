@@ -1,0 +1,14 @@
+name: Probe
+on:
+  push:
+    branches: [claude/project-thread-89v019]
+    paths: [test/probe.py]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 test/probe.py
