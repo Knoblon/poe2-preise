@@ -10,18 +10,22 @@ privates Hilfsprogramm gedacht, damit nicht jeder PC einzeln bei poe.ninja anfra
   [Handelsdaten von GGG](https://www.pathofexile.com/developer/docs/reference), für Uniques und
   Tablets aus den Angebotspreisen von poe.ninja. Item-Namen kommen von
   [RePoE](https://repoe-fork.github.io/poe2/).
-- `.github/workflows/preise.yml` startet beide Skripte stündlich.
+- `vergleich.py` legt Vergleichspreise aus einer zweiten Quelle daneben: für Stapelbares die
+  Handelsdaten von GGG, für Uniques [POE2 Scout](https://poe2scout.com).
+- `.github/workflows/preise.yml` startet die Skripte stündlich.
 - Die Listen liegen im Zweig [`preise`](../../tree/preise) als
   `preis-<Liga ohne Leerzeichen>-<Typ>.json`. `stand.json` nennt Liga und Zeitpunkt.
   Der Inhalt ist der von poe.ninja, ergänzt um `cc_zeit` (letzter Abruf in Unix-Sekunden).
 - Der Verlauf liegt daneben als `verlauf-<Liga>-<Typ>.json`. Jeder Wert ist
   `[Unix-Zeit, Preis in Divine, Anzahl]`, stündlich für 3 Tage und täglich für die ganze Liga.
+- Die Vergleichspreise stehen in `vergleich-<Liga>.json` als `[Preis in Divine, Quelle]`.
 
 Adresse der Listen:
 
     https://raw.githubusercontent.com/Knoblon/poe2-preise/preise
 
-Die Preise stammen von poe.ninja, die Handelsdaten von Grinding Gear Games.
+Die Preise stammen von poe.ninja, die Handelsdaten von Grinding Gear Games, die Vergleichspreise
+für Uniques von POE2 Scout.
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-Auch zu poe.ninja gehört es nicht. Fragen oder Beschwerden bitte unter
+Auch zu poe.ninja und POE2 Scout gehört es nicht. Fragen oder Beschwerden bitte unter
 [Issues](https://github.com/Knoblon/poe2-preise/issues).
