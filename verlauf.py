@@ -21,6 +21,7 @@ NAMEN = os.environ.get("NAMEN_URL", "https://repoe-fork.github.io/poe2/base_item
 STUNDE, TAG = 3600, 86400
 STUNDEN_BEHALTEN = 72
 ABRUFE = 12        # Kursstunden je Lauf, neue zuerst, der Rest füllt die Vergangenheit auf
+FASSUNG = 2        # erhöhen, wenn sich die Berechnung ändert, dann beginnt der Verlauf neu
 LEER_ENDE = 6      # so viele leere Stunden am Stück heißt: vor dem Ligastart
 DIV, EX, CHAOS = ("Metadata/Items/Currency/" + n for n in
                   ("CurrencyModValues", "CurrencyAddModToRare", "CurrencyRerollRare"))
@@ -38,7 +39,7 @@ def rund(x):
 
 
 def werte(maerkte):
-    """Durchschnittspreis in Divine und gehandelte Menge je Item-ID für eine Stunde."""
+    """Durchschnittspreis in Divine (umsatzstärkster Markt) und gehandelte Menge je Item-ID für eine Stunde."""
     menge = {tuple(m["market_pair"]): m["volume_traded"] for m in maerkte}
     kurs = {DIV: 1.0}
     for b in (EX, CHAOS):
@@ -54,10 +55,10 @@ def werte(maerkte):
             if gegen not in kurs or item == DIV or (item in (EX, CHAOS) and gegen != DIV):
                 continue
             if v.get(item) and v.get(gegen):
-                s = summe.setdefault(item, [0.0, 0])
-                s[0] += v[gegen] * kurs[gegen]
-                s[1] += v[item]
-    return {i: (w / n, n) for i, (w, n) in summe.items()}
+                summe.setdefault(item, []).append((v[item], v[gegen] * kurs[gegen]))
+    # Preis aus dem Markt mit den meisten Stück: billige Items gehen gegen Divine oder Chaos
+    # oft zu überhöhten 1:1-Kursen weg und würden den Durchschnitt verzerren.
+    return {i: (max(l)[1] / max(l)[0], sum(n for n, _ in l)) for i, l in summe.items()}
 
 
 def dazu(reihe, zeit, preis, anzahl):
@@ -138,8 +139,8 @@ def main(ziel):
     liga = json.loads((ziel / "stand.json").read_text("utf-8"))["liga"]
     datei = {t: "verlauf-" + dateiname(liga, t)[len("preis-"):] for t in BOERSE + TRUHE + ["Weitere"]}
     stand = lies(ziel / "verlauf-stand.json", {})
-    if stand.get("liga") != liga:
-        stand = {"liga": liga, "namen": {}, "ohne_namen": [], "namen_zeit": 0}
+    if stand.get("liga") != liga or stand.get("fassung") != FASSUNG:
+        stand = {"liga": liga, "fassung": FASSUNG, "namen": {}, "ohne_namen": [], "namen_zeit": 0}
     neu = "neu" not in stand
 
     alt = {t: {} if neu else lies(ziel / f, {}).get("items", {}) for t, f in datei.items()}
