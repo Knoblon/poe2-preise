@@ -5,7 +5,7 @@ on:
     - cron: "23 * * * *"
   workflow_dispatch:
   push:
-    paths: [abruf.py, .github/workflows/preise.yml]
+    paths: [abruf.py, verlauf.py, .github/workflows/preise.yml]
 
 permissions:
   contents: write
@@ -29,6 +29,9 @@ jobs:
       - name: Preise holen
         id: abruf
         run: python3 abruf.py daten
+      - name: Verlauf fortschreiben
+        if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
+        run: python3 verlauf.py daten
       - name: Listen ablegen
         # Auch nach einzelnen Fehlern, die guten Listen sind dann trotzdem frisch.
         if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
