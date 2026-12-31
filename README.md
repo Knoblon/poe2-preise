@@ -19,6 +19,8 @@ privates Hilfsprogramm gedacht, damit nicht jeder PC einzeln bei poe.ninja anfra
 - Der Verlauf liegt daneben als `verlauf-<Liga>-<Typ>.json`. Jeder Wert ist
   `[Unix-Zeit, Preis in Divine, Anzahl]`, stündlich für 3 Tage und täglich für die ganze Liga.
 - Die Vergleichspreise stehen in `vergleich-<Liga>.json` als `[Preis in Divine, Quelle]`.
+- `app-version.txt` nennt die neueste Version des Hilfsprogramms, damit es auf neue
+  Versionen hinweisen kann. In der ersten Zeile steht nur die Versionsnummer.
 
 Adresse der Listen:
 
