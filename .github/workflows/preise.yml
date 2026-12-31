@@ -1,0 +1,43 @@
+name: Preise holen
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    paths: [abruf.py, .github/workflows/preise.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preise
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Letzte Listen laden
+        run: |
+          mkdir daten
+          if git ls-remote --exit-code origin refs/heads/preise; then
+            git fetch --depth 1 origin preise
+            git archive FETCH_HEAD | tar -x -C daten
+          fi
+      - name: Preise holen
+        id: abruf
+        run: python3 abruf.py daten
+      - name: Listen ablegen
+        # Auch nach einzelnen Fehlern, die guten Listen sind dann trotzdem frisch.
+        if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
+        run: |
+          # Immer nur ein Commit im Zweig, damit das Repository nicht wächst.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          (cd daten && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add -A -f .)
+          baum=$(git write-tree)
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit=$(git commit-tree "$baum" -m "Preise $(date -u '+%Y-%m-%d %H:%M') UTC")
+          git push --force origin "$commit:refs/heads/preise"
