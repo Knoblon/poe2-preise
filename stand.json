@@ -1,0 +1,103 @@
+{
+ "liga": "Conquerors of Wraeclast",
+ "quelle": "https://poe.ninja",
+ "fehler": [],
+ "listen": {
+  "preis-ConquerorsofWraeclast-Currency.json": {
+   "geprueft": "2027-01-02T16:21:59+00:00",
+   "etag": "W/03b83332bebe1ca7bf2034469c96bd65"
+  },
+  "preis-ConquerorsofWraeclast-Fragments.json": {
+   "geprueft": "2027-01-02T16:22:02+00:00",
+   "etag": "W/0513461a16dfe23f585f93de3c225abb"
+  },
+  "preis-ConquerorsofWraeclast-Abyss.json": {
+   "geprueft": "2027-01-02T16:22:04+00:00",
+   "etag": "W/593025087c0bddd6f87dbe1dedf4187b"
+  },
+  "preis-ConquerorsofWraeclast-UncutGems.json": {
+   "geprueft": "2027-01-02T16:22:06+00:00",
+   "etag": "W/63cf2f1b0b32ca23b4c4d54ab23d30d2"
+  },
+  "preis-ConquerorsofWraeclast-LineageSupportGems.json": {
+   "geprueft": "2027-01-02T16:22:08+00:00",
+   "etag": "W/033999bbebe2d1e45953203e57200c14"
+  },
+  "preis-ConquerorsofWraeclast-Essences.json": {
+   "geprueft": "2027-01-02T16:22:10+00:00",
+   "etag": "W/25b5bb3b7d214b19eb31d955304c3c8d"
+  },
+  "preis-ConquerorsofWraeclast-SoulCores.json": {
+   "geprueft": "2027-01-02T16:22:12+00:00",
+   "etag": "W/f5c377ff2fa43d2bf68aa4846d3d1223"
+  },
+  "preis-ConquerorsofWraeclast-Idols.json": {
+   "geprueft": "2027-01-02T16:22:14+00:00",
+   "etag": "W/d962be75646b848f0e72134d69e4613d"
+  },
+  "preis-ConquerorsofWraeclast-Runes.json": {
+   "geprueft": "2027-01-02T16:22:16+00:00",
+   "etag": "W/7ffd9012ad65688e28a1056890e1a577"
+  },
+  "preis-ConquerorsofWraeclast-Ritual.json": {
+   "geprueft": "2027-01-02T16:22:18+00:00",
+   "etag": "W/168fee2477332e33659e66e4d6ce1e82"
+  },
+  "preis-ConquerorsofWraeclast-Expedition.json": {
+   "geprueft": "2027-01-02T16:22:20+00:00",
+   "etag": "W/4c3d0216db519f67c82a5051a52e390e"
+  },
+  "preis-ConquerorsofWraeclast-Delirium.json": {
+   "geprueft": "2027-01-02T16:22:22+00:00",
+   "etag": "W/9ca4a0c65eea22da7ec5cdb2256ad467"
+  },
+  "preis-ConquerorsofWraeclast-Breach.json": {
+   "geprueft": "2027-01-02T16:22:24+00:00",
+   "etag": "W/511f9d2592d5262224730e95b67a72e2"
+  },
+  "preis-ConquerorsofWraeclast-Verisium.json": {
+   "geprueft": "2027-01-02T16:22:26+00:00",
+   "etag": "W/d3c77c39bf07cf5114748e295d3fbfc3"
+  },
+  "preis-ConquerorsofWraeclast-Forgemarks.json": {
+   "geprueft": "2027-01-02T16:22:28+00:00",
+   "etag": "W/82ced1b251680a6d3219644b36fe0e31"
+  },
+  "preis-ConquerorsofWraeclast-UniqueWeapons.json": {
+   "geprueft": "2027-01-02T16:22:30+00:00",
+   "etag": "W/ff9b73ed24cf0d6777e290f1488b557d"
+  },
+  "preis-ConquerorsofWraeclast-UniqueArmours.json": {
+   "geprueft": "2027-01-02T16:22:32+00:00",
+   "etag": "W/1cb2822cb32d5e260dd2256c3d50aa45"
+  },
+  "preis-ConquerorsofWraeclast-UniqueAccessories.json": {
+   "geprueft": "2027-01-02T16:22:34+00:00",
+   "etag": "W/ea9d5f21f0022de36884202072cdb587"
+  },
+  "preis-ConquerorsofWraeclast-UniqueFlasks.json": {
+   "geprueft": "2027-01-02T16:22:36+00:00",
+   "etag": "W/2e25c7ba72b7144761d9e1008c4e1002"
+  },
+  "preis-ConquerorsofWraeclast-UniqueCharms.json": {
+   "geprueft": "2027-01-02T16:22:38+00:00",
+   "etag": "W/b3afa4b4cea1556ba31d971a7ccbd527"
+  },
+  "preis-ConquerorsofWraeclast-UniqueJewels.json": {
+   "geprueft": "2027-01-02T16:22:40+00:00",
+   "etag": "W/ad01aa84782f41d559258f111e1dec71"
+  },
+  "preis-ConquerorsofWraeclast-UniqueSanctumRelics.json": {
+   "geprueft": "2027-01-02T16:22:42+00:00",
+   "etag": "W/58dbda086a13c435aa4822885c65cfad"
+  },
+  "preis-ConquerorsofWraeclast-UniqueTablets.json": {
+   "geprueft": "2027-01-02T16:22:44+00:00",
+   "etag": "W/6d9f568b1976653a0f5c9d26ee034416"
+  },
+  "preis-ConquerorsofWraeclast-PrecursorTablets.json": {
+   "geprueft": "2027-01-02T16:22:46+00:00",
+   "etag": "W/d2f000ad8a54a434dbd0369eecc5841c"
+  }
+ }
+}
