@@ -1,0 +1,26 @@
+name: Nächsten Abruf einplanen
+
+# GitHub startet geplante Läufe unzuverlässig, teils mit über 7 Stunden Pause.
+# Deshalb stellt jeder Abruf selbst den nächsten: Die Umgebung "takt" hat eine
+# Wartezeit von 60 Minuten (Settings, Environments), danach startet "Preise holen".
+# Reißt die Kette ab, beginnt sie mit dem nächsten geplanten Lauf von vorn.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+# Immer nur eine wartende Uhr, eine neue ersetzt die alte.
+concurrency:
+  group: takt
+  cancel-in-progress: true
+
+jobs:
+  starten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: takt
+    steps:
+      - run: gh workflow run preise.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
