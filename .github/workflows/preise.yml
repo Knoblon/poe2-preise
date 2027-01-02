@@ -67,7 +67,10 @@ jobs:
           commit=$(git commit-tree "$baum" -m "Preise $(date -u '+%Y-%m-%d %H:%M') UTC")
           git push --force origin "$commit:refs/heads/preise"
       - name: Nächsten Abruf einplanen
-        if: ${{ !cancelled() && steps.abstand.outputs.holen == 'ja' && github.ref == 'refs/heads/main' }}
+        # Nach jedem Abruf, auch aus einem anderen Branch: Der setzt das Alter der Listen zurück.
+        # Ein Start durch takt.yml plant auch dann neu, wenn die Sperre greift, sonst risse die Kette ab.
+        # Der Zeitplan darf das nicht, er würde die Uhr alle 10 Minuten zurückstellen.
+        if: ${{ !cancelled() && (steps.abstand.outputs.holen == 'ja' || github.event_name == 'workflow_dispatch') }}
         run: gh workflow run takt.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
