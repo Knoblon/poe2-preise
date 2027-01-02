@@ -12,7 +12,9 @@ privates Hilfsprogramm gedacht, damit nicht jeder PC einzeln bei poe.ninja anfra
   [RePoE](https://repoe-fork.github.io/poe2/).
 - `vergleich.py` legt Vergleichspreise aus einer zweiten Quelle daneben: für Stapelbares die
   Handelsdaten von GGG, für Uniques [POE2 Scout](https://poe2scout.com).
-- `.github/workflows/preise.yml` startet die Skripte stündlich.
+- `.github/workflows/preise.yml` startet die Skripte etwa stündlich. GitHub lässt geplante Läufe
+  oft aus, deshalb versucht er es alle 10 Minuten. Geholt wird nur, wenn die letzten Listen
+  mindestens 55 Minuten alt sind, auch bei einem Start von Hand.
 - Die Listen liegen im Zweig [`preise`](../../tree/preise) als
   `preis-<Liga ohne Leerzeichen>-<Typ>.json`. `stand.json` nennt Liga und Zeitpunkt.
   Der Inhalt ist der von poe.ninja, ergänzt um `cc_zeit` (letzter Abruf in Unix-Sekunden).
