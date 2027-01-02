@@ -2,7 +2,9 @@ name: Preise holen
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    # GitHub lässt viele geplante Läufe aus. Deshalb sechs Versuche je Stunde,
+    # "Abstand prüfen" sorgt dafür, dass trotzdem höchstens stündlich geholt wird.
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
   push:
     paths: [abruf.py, verlauf.py, vergleich.py, .github/workflows/preise.yml]
@@ -26,18 +28,32 @@ jobs:
             git fetch --depth 1 origin preise
             git archive FETCH_HEAD | tar -x -C daten
           fi
+      - name: Abstand prüfen
+        id: abstand
+        # Gilt auch für Starts von außen. Nur eine Änderung an den Skripten holt sofort.
+        # 55 statt 60 Minuten, sonst fiele ein stündlicher Start knapp durch.
+        run: |
+          holen=ja
+          if [ "$GITHUB_EVENT_NAME" != push ] && [ -f daten/stand.json ]; then
+            alter=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
+            echo "Letzte Listen vor $((alter / 60)) Minuten"
+            if [ "$alter" -lt 3300 ]; then holen=nein; fi
+          fi
+          echo "Holen: $holen"
+          echo "holen=$holen" >> "$GITHUB_OUTPUT"
       - name: Preise holen
         id: abruf
+        if: ${{ steps.abstand.outputs.holen == 'ja' }}
         run: python3 abruf.py daten
       - name: Verlauf fortschreiben
-        if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
+        if: ${{ !cancelled() && steps.abstand.outputs.holen == 'ja' && hashFiles('daten/stand.json') != '' }}
         run: python3 verlauf.py daten
       - name: Zweite Quelle vergleichen
-        if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
+        if: ${{ !cancelled() && steps.abstand.outputs.holen == 'ja' && hashFiles('daten/stand.json') != '' }}
         run: python3 vergleich.py daten
       - name: Listen ablegen
         # Auch nach einzelnen Fehlern, die guten Listen sind dann trotzdem frisch.
-        if: ${{ !cancelled() && hashFiles('daten/stand.json') != '' }}
+        if: ${{ !cancelled() && steps.abstand.outputs.holen == 'ja' && hashFiles('daten/stand.json') != '' }}
         run: |
           # Immer nur ein Commit im Zweig, damit das Repository nicht wächst.
           export GIT_INDEX_FILE="$RUNNER_TEMP/index"
